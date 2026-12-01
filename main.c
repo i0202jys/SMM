@@ -20,7 +20,7 @@
 static int board_nr;
 static int food_nr;
 static int festival_nr;
-
+static int player_nr;
 
 
 
@@ -39,21 +39,43 @@ void* findGrade(int player, char *lectureName); //find the grade from the player
 void printGrades(int player); //print all the grade history of the player
 #endif
 
+//generate a new player
+
 void generatePlayers(int n, int initEnergy);
 {
     int i;
     for (i=0; i<n; i++)
     {
         printf("%i'th player name : ", i+1);
-        scanf("%s", &player[i].name[0]);
-        player[i].credit[i] = 0;
-        player[i].energy[i] = initEnergy;
-        player[i].position[i] = 0;
-        player[i].isGraduated[i] = 0;
+        scanf("%s", &player_name[i][0]);
+        player_credit[i] = 0;
+        player_energy[i] = initEnergy;
+        player_position[i] = 0;
 
     }
-} //generate a new player
+} 
 
+
+void printGrades(int player);
+{
+    int i;
+    for (i=0; i<n; i++)
+    {
+        printf("%s credit : %i\n", player_name[i], player_credit[i]);
+
+    }
+} 
+
+void goForward(int player, int step);
+{
+    int i;
+    for (i=0; i<step; i++)
+    {
+        player_position[player] = (player_position[player]+1)%board_nr;
+        printf("%s->", smmObj_getBoardName(player_position[player]));
+    }
+    //player_position[player] += step;
+} 
 
 int rolldie(int player)
 {
@@ -83,7 +105,7 @@ void actionNode(int player)
 }
 
 
-
+//메인함수 여기있음
 int main(int argc, const char * argv[]) {
     
     FILE* fp;
@@ -110,6 +132,7 @@ int main(int argc, const char * argv[]) {
     }
     
     printf("Reading board component......\n");
+    //fscanf>4가지 데이터 읽기. 4는 성공적으로 읽은 값의  개수
     while (4 == fscanf(fp, "%s %i %i %i",name,&type,&credit,&energy),) //read a node parameter set
     {
         //store the parameter set
@@ -155,14 +178,15 @@ int main(int argc, const char * argv[]) {
     
     
     //2. Player configuration ---------------------------------------------------------------------------------
-    /*
     do
     {
         //input player number to player_nr
-    }
-    while ();
-    generatePlayers();
-    */
+        printf("Input plager no. :");
+        scanf("%i", &player_nr);
+        fflush(stdin);
+    while (player_nr <= 0 || player_nr > MAX_PLAYER);
+    generatePlayers(player_nr, );
+    
     
     //3. SM Marble game starts ---------------------------------------------------------------------------------
     while (1) //is anybody graduated?
