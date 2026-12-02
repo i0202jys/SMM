@@ -57,44 +57,71 @@ static char smmGradeName[MAX_GRADE][MAX_CHARNAME]={
 };
 
 //정보 개념 정의
-static char board_name[MAX_NODE][MAX_CHARNAME];
-static int board_type[MAX_NODE];
-static int board_credit[MAX_NODE];
-static int board_energy[MAX_NODE];
-static int board_nr=0;
- 
-//object generation
-void smmObj_genNode(char*name, int type, int credit, int energy )
-{
-    strcpy(&board_name[board_nr][0],name);
-    board_type[board_nr] = type;
-    board_credit[board_nr] = credit;
-    board_energy[board_nr] = energy;
 
-    board_nr++;
+typedef struct smmObj_node {
+
+ char name[MAX_CHARNAME]; 
+ int type;
+ int credit;
+ int energy;
+ int grade;
+ } smmObj_nodeGrade_t;
+
+
+ #if 0
+smmObj_object_t smmObj_boardNode[MAX_NODE];
+#endif
+
+ static int board_nr=0;
+
+//object generation
+ void* smmObj_genNodeGradeObj(char*name, int type, int credit, int energy, int grade)
+{   smmObj_nodeGrade_t* ptr = malloc(sizeof(smmObj_nodeGrade_t));
+
+    strcpy(&ptr->name[0],name);
+    ptr->type = type;
+    ptr->credit = credit;
+    ptr->energy = energy;
+    ptr->grade = grade;
+
+    return ptr;
+  #if 0
+    free(ptr); //main.c로 보내야하니까 ㄴ
+    #endif
 }
 
 
 //멤버별 정보 저장
 //member retrieving
-char* smmObj_getBoardName(int idx)
+char* smmObj_getBoardGradeName(void *ptr)//mmObj_nodeGrade_t *ptr를 매개변수로 하면 밖에 유출됨 그래서 포인터로 주소만 내보내게함
 {
-    return &board_name[idx][0];
+    smmObj_nodeGrade_t* optr = ptr;
+    return &optr->name[0];
 }
-int* smmObj_getBoardType(int idx)
+int* smmObj_getBoardGradeType(void *ptr)
 {
-    return &board_type[idx];
-}
-
-int* smmObj_getBoardCredit(int idx)
-{
-    return &board_credit[idx];
+    smmObj_nodeGrade_t* optr = ptr;
+    return &optr->type;
 }
 
-int* smmObj_getBoardEnergy(int idx)
+int* smmObj_getBoardGradeCredit(void *ptr)
 {
-    return &board_energy[idx];
+    smmObj_nodeGrade_t* optr = ptr;
+    return &optr->credit;
 }
+
+int* smmObj_getBoardGradeEnergy(void *ptr)
+{
+    smmObj_nodeGrade_t* optr =  (smmObj_nodeGrade_t*)ptr;
+    return &optr->energy;
+}
+
+int* smmObj_getBoardGrade(void *ptr)
+{
+    smmObj_nodeGrade_t* optr = ptr;
+    return &optr->grade;
+}
+
 
 
 

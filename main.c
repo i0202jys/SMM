@@ -22,9 +22,22 @@ static int food_nr;
 static int festival_nr;
 static int player_nr;
 
+#if 0
+static int player_credit[MAX_PLAYER];
+static int player_energy[MAX_PLAYER];
+static int player_position[MAX_PLAYER];
+static char player_name[MAX_PLAYER][MAX_CHARNAME];
+#endif
 
+typedef struct { //구조체로 바꾸기!!했음
+ int credit;
+ int energy;
+ int position;
+ char name[MAX_CHARNAME];
+ int isGraduate;
+} smm_player_t;
 
-smm_plager_t player[MAX_PLAYER];
+smm_player_t player[MAX_PLAYER];
 
 //function prototypes
 #if 0
@@ -39,19 +52,18 @@ void* findGrade(int player, char *lectureName); //find the grade from the player
 void printGrades(int player); //print all the grade history of the player
 #endif
 
-//generate a new player
-
+//generate a new player 이름저장
 void generatePlayers(int n, int initEnergy);
 {
     int i;
     for (i=0; i<n; i++)
     {
         printf("%i'th player name : ", i+1);
-        scanf("%s", &player_name[i][0]);
-        player_credit[i] = 0;
-        player_energy[i] = initEnergy;
-        player_position[i] = 0;
-
+        scanf("%s", &player[i].name[0]);
+        player[i].credit = 0;
+        player[i].energy = initEnergy;
+        player[i].position = 0;
+        player[i].isGraduate = 0;
     }
 } 
 
@@ -61,7 +73,7 @@ void printGrades(int player);
     int i;
     for (i=0; i<n; i++)
     {
-        printf("%s credit : %i\n", player_name[i], player_credit[i]);
+        printf("%s credit : %i\n", player_name[player], player_credit[player]);
 
     }
 } 
@@ -71,7 +83,7 @@ void goForward(int player, int step);
     int i;
     for (i=0; i<step; i++)
     {
-        player_position[player] = (player_position[player]+1)%board_nr;
+        player_position[player]= (player_position[player]+1)%board_nr;
         printf("%s->", smmObj_getBoardName(player_position[player]));
     }
     //player_position[player] += step;
@@ -95,11 +107,17 @@ int rolldie(int player)
 
 //action code when a player stays at a node
 void actionNode(int player)
-{
+{   int type; //지금 플레이어가 있는 칸의 유형(type0값)
+   
     switch(type)
     {
         //case lecture:
-        default:
+        case SMMNODE_TYPE_LECTURE:
+        {  void* nodePtr;
+        nodePtr = smmObj_genNodeGradeObj(name, type, credit, energy, grade);
+        smmdb_addTail(LISTNO_OFFSET_GRADE+player, nodePtr);   
+        }
+        default: 
             break;
     }
 }
@@ -134,9 +152,10 @@ int main(int argc, const char * argv[]) {
     printf("Reading board component......\n");
     //fscanf>4가지 데이터 읽기. 4는 성공적으로 읽은 값의  개수
     while (4 == fscanf(fp, "%s %i %i %i",name,&type,&credit,&energy),) //read a node parameter set
-    {
+    {    void* nodePtr;
         //store the parameter set
-        smmObj_genNode[name,type,credit,energy]
+        nodePtr = smmObj_genNodeGradeObj(name, type, credit, energy, 0);
+        smmdb_addTail(LISTNO_NODE, nodePtr);   
     }
     fclose(fp);
     printf("Total number of board nodes : %i\n", board_nr);
@@ -184,12 +203,13 @@ int main(int argc, const char * argv[]) {
         printf("Input plager no. :");
         scanf("%i", &player_nr);
         fflush(stdin);
+    }
     while (player_nr <= 0 || player_nr > MAX_PLAYER);
     generatePlayers(player_nr, );
     
     
     //3. SM Marble game starts ---------------------------------------------------------------------------------
-    while (1) //is anybody graduated?
+    while (1) //is anybody graduated? 끝날때
     {
         int die_result;
         
@@ -200,17 +220,17 @@ int main(int argc, const char * argv[]) {
         die_result = rolldie();
         pos = pos + die_result;
         
-        printf{"node %i : %s %i %i %i\n",
-        smmObj_getBoardName(pos),
-        smmObj_getBoardType(pos),
-        smmObj_getBoardCredit(pos),
-        smmObj_getBoardEnergy(pos)};
+        printf("node %i : %s %i %i %i\n",
+          smmObj_getNodeGradeName(smmdb_getData(LISTNO_NODE, pos)),
+          smmObj_getBoardGradeType(smmdb_getData(LISTNO_NODE, pos)),
+          smmObj_getBoardGradeCredit(smmdb_getData(LISTNO_NODE, pos)),
+          smmObj_getBoardGradeEnergy(smmdb_getData(LISTNO_NODE, pos)));
         
         //4-3. go forward
         goForward();
 
 		//4-4. take action at the destination node of the board
-        //actionNode();
+        actionNode();
         
         //4-5. next turn
         

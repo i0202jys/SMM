@@ -34,7 +34,7 @@
 
 
 //object generation
-void smmObj_genNode(char*name, int type, int credit, int energy )
+void smmObj_genNode(char *name, int type, int credit, int energy );
 
 //member retrieving
 char* smmObj_getBoardName(int idx);
