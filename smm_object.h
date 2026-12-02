@@ -29,7 +29,7 @@
     C+,
     C0,
     C-
-*/s
+*/
 
 
 
@@ -37,10 +37,10 @@
 void smmObj_genNode(char *name, int type, int credit, int energy );
 
 //member retrieving
-char* smmObj_getBoardName(int idx);
-int* smmObj_getBoardType(int idx);
-int* smmObj_getBoardCredit(int idx);
-int* smmObj_getBoardEnergy(int idx);
+char* smmObj_getBoardGradeName(int idx);
+int* smmObj_getBoardGradeType(int idx);
+int* smmObj_getBoardGradeCredit(int idx);
+int* smmObj_getBoardGradeEnergy(int idx);
 
 //element to string
 char* smmObj_getNodeName(int type);

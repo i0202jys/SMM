@@ -49,7 +49,7 @@ static node_t* smmList(int list_nr, int index)
     }
     
     //return for wrong input
-    if (index <-1)
+    if (index < 0)
     {
         printf("[ERROR] smmList() : either list is null or index is wrong! (offset : %i)\n", index);
         return NULL;

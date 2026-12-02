@@ -53,7 +53,7 @@ void printGrades(int player); //print all the grade history of the player
 #endif
 
 //generate a new player 이름저장
-void generatePlayers(int n, int initEnergy);
+void generatePlayers(int n, int initEnergy)
 {
     int i;
     for (i=0; i<n; i++)
@@ -68,17 +68,17 @@ void generatePlayers(int n, int initEnergy);
 } 
 
 
-void printGrades(int player);
+void printGrades(int n,int player)
 {
     int i;
     for (i=0; i<n; i++)
     {
-        printf("%s credit : %i\n", player_name[player], player_credit[player]);
+        printf("%s credit : %i\n", player[i].name, player[i].credit);
 
     }
 } 
 
-void goForward(int player, int step);
+void goForward(int player, int step)
 {
     int i;
     for (i=0; i<step; i++)
@@ -151,7 +151,7 @@ int main(int argc, const char * argv[]) {
     
     printf("Reading board component......\n");
     //fscanf>4가지 데이터 읽기. 4는 성공적으로 읽은 값의  개수
-    while (4 == fscanf(fp, "%s %i %i %i",name,&type,&credit,&energy),) //read a node parameter set
+    while (4 == fscanf(fp, "%s %i %i %i",name,&type,&credit,&energy)) //read a node parameter set
     {    void* nodePtr;
         //store the parameter set
         nodePtr = smmObj_genNodeGradeObj(name, type, credit, energy, 0);
@@ -163,6 +163,7 @@ int main(int argc, const char * argv[]) {
     
     
     //2. food card config 
+    #if 0
     if ((fp = fopen(FOODFILEPATH,"r")) == NULL)
     {
         printf("[ERROR] failed to open %s. This file should be in the same directory of SMMarble.exe.\n", FOODFILEPATH);
@@ -176,7 +177,7 @@ int main(int argc, const char * argv[]) {
     }
     fclose(fp);
     printf("Total number of food cards : %i\n", food_nr);
-    
+    #endif
     
     
     //3. festival card config 
