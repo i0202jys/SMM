@@ -13,25 +13,6 @@
 #define MAX_GRADE       9
 #define MAX_NODE        50
 
-//7개의 노드 유형
-#define SMMNODE_TYPE_LECTURE       0
-#define SMMNODE_TYPE_RESTAURANT    1
-#define SMMNODE_TYPE_LABORATORY    2
-#define SMMNODE_TYPE_HOME          3
-#define SMMNODE_TYPE_GOTOLAB       4
-#define SMMNODE_TYPE_FOODCHANCE    5
-#define SMMNODE_TYPE_FESTIVAL      6
-
-
-#define SMMMIDE_GRADE_A_PLUS  0
-#define SMMMIDE_GRADE_A_ZERO  1
-#define SMMMIDE_GRADE_A_MINU  2
-#define SMMMIDE_GRADE_B_PLUS  3
-#define SMMMIDE_GRADE_B_ZERO  4
-#define SMMMIDE_GRADE_B_MINU  5
-#define SMMMIDE_GRADE_C_PLUS  6
-#define SMMMIDE_GRADE_C_ZERO  7
-#define SMMMIDE_GRADE_C_MINU  8
 
 //노드 유형 출력 함수 구현?
 static char smmNodeName[MAX_NODETYPE][MAX_CHARNAME]={
@@ -72,13 +53,15 @@ typedef struct smmObj_node {
 smmObj_object_t smmObj_boardNode[MAX_NODE];
 #endif
 
- static int board_nr=0;
-
 //object generation
  void* smmObj_genNodeGradeObj(char*name, int type, int credit, int energy, int grade)
 {   smmObj_nodeGrade_t* ptr = malloc(sizeof(smmObj_nodeGrade_t));
 
-    strcpy(&ptr->name[0],name);
+    if (ptr == NULL)
+        return NULL;
+
+    strncpy(&ptr->name[0], name, MAX_CHARNAME-1);
+    ptr->name[MAX_CHARNAME-1] = '\0';
     ptr->type = type;
     ptr->credit = credit;
     ptr->energy = energy;
@@ -98,28 +81,29 @@ char* smmObj_getBoardGradeName(void *ptr)//mmObj_nodeGrade_t *ptr를 매개변�
     smmObj_nodeGrade_t* optr = ptr;
     return &optr->name[0];
 }
-int* smmObj_getBoardGradeType(void *ptr)
+//숫자 멤버는 주소(int*) 대신 값(int)을 그대로 돌려줌 -> 밖에서 구조체를 직접 고칠 수 없음
+int smmObj_getBoardGradeType(void *ptr)
 {
     smmObj_nodeGrade_t* optr = ptr;
-    return &optr->type;
+    return optr->type;
 }
 
-int* smmObj_getBoardGradeCredit(void *ptr)
+int smmObj_getBoardGradeCredit(void *ptr)
 {
     smmObj_nodeGrade_t* optr = ptr;
-    return &optr->credit;
+    return optr->credit;
 }
 
-int* smmObj_getBoardGradeEnergy(void *ptr)
+int smmObj_getBoardGradeEnergy(void *ptr)
 {
     smmObj_nodeGrade_t* optr =  (smmObj_nodeGrade_t*)ptr;
-    return &optr->energy;
+    return optr->energy;
 }
 
-int* smmObj_getBoardGrade(void *ptr)
+int smmObj_getBoardGrade(void *ptr)
 {
     smmObj_nodeGrade_t* optr = ptr;
-    return &optr->grade;
+    return optr->grade;
 }
 
 
